@@ -181,7 +181,21 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #lead,#gets,#time,#invest{--mute:rgba(255,255,255,.8)}.card{background:rgba(14,7,10,.86)}.track:before{background:rgba(255,255,255,.35)}
 @media (min-width:641px){#beat h2{margin-left:0;max-width:600px;font-size:clamp(32px,3.7vw,60px)}#beat .inner{padding-top:96px}#beat .shade{background:linear-gradient(180deg,rgba(5,5,7,.5),rgba(5,5,7,0) 45%)}}
 @media (max-width:640px){#sun{left:34%;width:78vw;opacity:.6}}
-@media (min-width:641px){#hero{align-items:flex-end}#hero .inner{padding-bottom:34px}#hero h1{font-size:clamp(40px,4.2vw,64px)}#hero .shade{background:linear-gradient(20deg,rgba(5,5,7,.75) 0%,rgba(5,5,7,.3) 32%,rgba(5,5,7,0) 52%)}}#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
+@media (min-width:641px){#hero{align-items:flex-end}#hero .inner{padding-bottom:34px}#hero h1{font-size:clamp(40px,4.2vw,64px)}#hero .shade{background:linear-gradient(20deg,rgba(5,5,7,.75) 0%,rgba(5,5,7,.3) 32%,rgba(5,5,7,0) 52%)}}
+#story{position:relative;z-index:1}
+.st-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:3vh;padding-top:64px;box-sizing:border-box}
+.st-head{padding:0 var(--pad)}.st-head h2{font-size:clamp(30px,3.4vw,54px);margin-top:12px}
+.st-track{display:flex;align-items:flex-end;gap:3.2vw;padding:0 var(--pad);will-change:transform}
+.st-p{flex:0 0 min(50vw,calc((100vh - 360px)*1.5));transition:opacity .4s}
+.st-cap{min-height:104px;margin-bottom:16px}
+.st-cap em{display:block;font-style:normal;font-size:13px;letter-spacing:.16em;color:var(--red);margin-bottom:10px}
+.st-cap b{display:block;font-weight:300;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.025em;line-height:1.12;margin-bottom:8px}
+.st-cap p{font-size:16px;line-height:1.45;color:rgba(255,255,255,.84);max-width:620px}
+.st-p figure{margin:0;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#111}
+.st-p img{width:100%;height:100%;object-fit:cover;display:block}
+.st-bar{margin:0 var(--pad);height:2px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}.st-bar i{display:block;height:100%;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:640px){.st-stage{gap:22px;padding-top:56px}.st-p{flex:0 0 84vw}.st-p figure{aspect-ratio:1/1}.st-cap{min-height:148px;margin-bottom:12px}.st-cap b{font-size:22px}.st-cap p{font-size:14.5px}.st-p figure{border-radius:16px}.st-head h2{font-size:30px}}
+#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
 .lock{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}.bar.past .lock{opacity:1}.bar .lock .av{width:26px;height:26px;border-radius:50%;object-fit:cover}.lock b{font-weight:400;font-size:14px}.lock i{font-style:normal;opacity:.8}.duet{display:flex;align-items:center;gap:24px;margin-bottom:34px}.person{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}.ring img{width:100%;height:100%;border-radius:50%;border:3px solid #14101a;object-fit:cover}.nm b{display:block;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}.nm em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:16px;color:rgba(255,255,255,.88);margin-top:4px}.ig{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9}.ig .dot{fill:#fff;stroke:none}.duet .x{font-size:34px;font-weight:200}.duet .vv{height:clamp(24px,2.5vw,36px);width:auto}@media (max-width:640px){.duet{gap:13px;margin-bottom:16px}.person{gap:11px}.ring{width:60px;height:60px;padding:2px}.ring img{border-width:2px}.nm b{font-size:19px}.nm em{font-size:14px;margin-top:1px}.ig{width:16px;height:16px}.duet .x{font-size:24px}.duet .vv{height:21px}}
 @media (max-width:640px){#hero .bg{overflow:hidden;aspect-ratio:2/3.004}}
 </style>
@@ -198,9 +212,19 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 </section>
 
 <section class="slide half" id="hook">
-  <div class="frame"><div class="bg zoom"><img src="assets/hook.jpg" alt="Concept render: skydivers in party clothes leaving a helicopter above the jungle and a cenote"></div><div class="shade"></div></div>
-  <div class="inner"><h2 class="r">The guests of honor <span class="grad">arrive from 13,000 feet.</span></h2><p class="lead r d2">The party is already going at sunset on a cenote in Mexico when the crew jumps out of a helicopter above it.</p></div>
+  <div class="frame"><div class="bg zoom"><img src="assets/hook.jpg" alt="Concept render: a skydiver crash-landing into the cenote in front of the cheering crowd"></div><div class="shade"></div></div>
+  <div class="inner"><h2 class="r">Skydivers arriving into <span class="grad">a secret jungle party in a cenote.</span></h2><p class="lead r d2">Deep in the Mexican jungle, a hidden cenote becomes the most exclusive party of the year, and only the people on the list know where it is. Just as the sun goes down, the guests of honor arrive from 13,000 feet, leaping out of a helicopter and falling toward the music.</p></div>
 </section>
+
+
+
+
+
+<section id="story"><div class="st-stage"><div class="st-head"><div class="eyebrow">How the night unfolds</div><h2>A secret Vavada party, <span class="grad">from the jungle floor to 13,000 feet.</span></h2></div><div class="st-track"><div class="st-p"><div class="st-cap"><em>01</em><b>The guests arrive by jeep</b><p>A convoy of black Vavada jeeps winds through the Tulum jungle at sunset. Nobody knows the location until they are already on their way.</p></div><figure><img src="assets/st-jeeps.jpg" alt="Concept render: a convoy of black Vavada jeeps full of guests driving through the jungle" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>02</em><b>Through a hidden gate</b><p>Torches, a guest list and a black Vavada sign mark the only way in. Beyond it, a wooden platform hangs over a hidden cenote.</p></div><figure><img src="assets/st-gate.jpg" alt="Concept render: guests walking through a torch-lit jungle gate with a Vavada sign" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>03</em><b>The party is already going</b><p>One DJ plays from a glowing Vavada booth as the crowd dances above the dark water. Nobody knows what is about to fall out of the sky.</p></div><figure><img src="assets/st-dance.jpg" alt="Concept render: guests dancing in front of the Vavada DJ booth on the platform" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>04</em><b>The guests of honor fly in</b><p>High above, a black Vavada helicopter crosses the jungle with Cora and the crew hanging off its skids, dressed for the party.</p></div><figure><img src="assets/st-heli.jpg" alt="Concept render: Cora and friends hanging from the skid of a black Vavada helicopter over the jungle" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>05</em><b>13,000 feet above Tulum</b><p>Legs dangling out of the open door, they wait for the cenote to slide into view beneath them.</p></div><figure><img src="assets/st-door.jpg" alt="Concept render: jumpers sitting in the open door of the Vavada helicopter at 13,000 feet" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>06</em><b>Then they let go</b><p>Sequins, sunset and nothing but air. The guests of honor drop toward the party.</p></div><figure><img src="assets/st-exit.jpg" alt="Concept render: Cora letting go of the helicopter in a sequin party outfit" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>07</em><b>Falling over the coast</b><p>A minute of freefall over the jungle and the Caribbean, with the cenote growing beneath them.</p></div><figure><img src="assets/st-freefall.jpg" alt="Concept render: four skydivers holding hands in freefall above the Tulum coastline" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>08</em><b>Vavada canopies over the trees</b><p>Black Vavada parachutes open and sweep in low over the treetops, and the whole crowd looks up.</p></div><figure><img src="assets/st-canopies.jpg" alt="Concept render: black Vavada parachutes flying low over the jungle toward the party" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>09</em><b>Crash-landing into the cenote</b><p>They skim the water and crash-land right in front of the platform, in a burst of spray and screams.</p></div><figure><img src="assets/st-splash.jpg" alt="Concept render: a skydiver crash-landing into the cenote in front of the cheering crowd" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>10</em><b>Straight into the party</b><p>Pulled out of the water by the crowd, soaking wet and laughing, they walk straight onto the dance floor.</p></div><figure><img src="assets/st-climb.jpg" alt="Concept render: soaking wet skydivers climbing out of the cenote onto the platform" loading="lazy"></figure></div><div class="st-p"><div class="st-cap"><em>11</em><b>A night that belongs to Vavada</b><p>The jeeps, the helicopter, the canopies and the decks, every shot of the night carries the Vavada name.</p></div><figure><img src="assets/st-deck.jpg" alt="Concept render: the glowing Vavada DJ booth with the dancing crowd behind" loading="lazy"></figure></div></div><div class="st-bar"><i></i></div></div></section>
+
+
+
+
 
 <section class="slide" id="lead"><div class="inner">
   <div><div class="eyebrow r">Led by</div><h2 class="r d1">Cora <span class="grad">Schwan.</span></h2>
@@ -209,21 +233,6 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   <div class="links r d4"><a href="https://www.instagram.com/cora_schwan/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@coraschwan" target="_blank" rel="noopener">TikTok</a></div></div>
   <div class="photos r d2"><div><img src="assets/lead-1.jpg" alt="Cora Schwan smiling in a helicopter, wearing her parachute" style="object-position:52% 40%"></div><div><img src="assets/lead-2.jpg" alt="Cora Schwan hanging from a helicopter skid above the coast" style="object-position:45% 60%"></div><div><img src="assets/lead-3.jpg" alt="Cora Schwan watching the sunset" style="object-position:60% 70%"></div></div>
 </div></section>
-
-<section class="slide half" id="concept">
-  <div class="bg zoom"><img src="assets/canopies.jpg" alt="Concept render: a skydiver splashing down in a cenote in front of a packed party"></div><div class="shade"></div>
-  <div class="inner"><div><div class="eyebrow r">The concept</div><h2 class="r d1">They crash-land <span class="grad">into a cenote.</span></h2></div>
-  <div class="r d2"><p class="lead">One DJ plays on a wooden platform over the water. As the sun drops, Cora and the crew fly in over the jungle and splash down right in front of the crowd.</p></div></div>
-</section>
-
-<section class="slide half" id="arrive"><div class="bg zoom"><img src="assets/jeeps.jpg" alt="Concept render: black jeeps driving through the jungle to the cenote"></div><div class="shade"></div><div class="inner"><h2 class="r">Everyone arrives <span class="grad">in black jeeps.</span></h2></div></section>
-
-<section class="slide half" id="beat">
-  <div class="bg zoom"><img src="assets/beat.jpg" alt="Concept render: the crowd pulling a soaking wet skydiver out of the water and into the party"></div><div class="shade"></div>
-  <div class="inner"><h2 class="r">Then they climb out <span class="grad">and join the party.</span></h2></div>
-</section>
-
-
 
 <section class="slide" id="gets"><div class="inner">
   <div class="eyebrow r">The partnership</div><h2 class="r d1">What Vavada <span class="grad">gets.</span></h2>
@@ -237,7 +246,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 <section class="slide" id="time"><div class="inner">
   <div class="eyebrow r">Timeline</div><h2 class="r d1">From green light <span class="grad">to takeoff.</span></h2>
-  <div class="track r d2"><div class="fill"></div><div class="stop"><i></i><em>To be confirmed</em><b>Green light</b><span>Approval locks the cenote, the DJ and the helicopter.</span></div><div class="stop"><i></i><em>To be confirmed</em><b>Takeoff</b><span>At sunset in Mexico.</span></div></div>
+  <div class="track r d2"><div class="fill"></div><div class="stop"><i></i><em>To be confirmed</em><b>Green light</b><span>Approval locks the cenote, the DJ and the helicopter.</span></div><div class="stop"><i></i><em>To be confirmed</em><b>Takeoff</b><span>At sunset in Tulum, Mexico.</span></div></div>
 </div></section>
 
 <section class="slide" id="invest"><div class="inner">
@@ -282,6 +291,12 @@ addEventListener('scroll',base,{passive:true});base();
 
 const sun=$('#sun'),sky=$('#sky');function set(){const vh=innerHeight,a=$('#lead').offsetTop-vh*.5,b=$('#close').offsetTop-vh*.9,p=Math.max(0,Math.min(1,(scrollY-a)/(b-a)));sky.style.setProperty('--p',p);sun.style.transform='translateY('+(vh*(.1+p*.62))+'px)'}
 addEventListener('scroll',set,{passive:true});addEventListener('resize',set);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();set()});set();
+
+(function(){const sec=$('#story');if(!sec)return;const tr=sec.querySelector('.st-track'),bar=sec.querySelector('.st-bar i'),P=[...sec.querySelectorAll('.st-p')];let x=0,max=0;
+function size(){max=Math.max(0,tr.scrollWidth-innerWidth);sec.style.height=(innerHeight+max*1.15)+'px';window.ScrollTrigger&&ScrollTrigger.refresh()}
+function tick(){const r=sec.getBoundingClientRect(),run=r.height-innerHeight,p=run>0?Math.min(1,Math.max(0,-r.top/run)):0;x+=(p*max-x)*.14;tr.style.transform='translate3d('+(-x)+'px,0,0)';bar.style.transform='scaleX('+p+')';
+ const c=innerWidth/2;P.forEach(e=>{const b=e.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-c)/innerWidth;e.style.opacity=Math.max(.35,1-d*1.1).toFixed(3)});requestAnimationFrame(tick)}
+addEventListener('resize',size);addEventListener('load',size);size();tick()})();
 </script>
 <script>addEventListener('scroll',()=>{const y=scrollY,v=innerHeight;document.getElementById('bar').classList.toggle('past',y>v*.6)},{passive:true})</script>
 </body>
