@@ -158,7 +158,8 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #hero,#hook,#concept,#beat,#close{background:var(--ink)}#lead,#gets,#time,#invest{background:none!important;z-index:1}.slide{z-index:1}
 #lead,#gets,#time,#invest{--mute:rgba(255,255,255,.8)}.card{background:rgba(14,7,10,.86)}.track:before{background:rgba(255,255,255,.35)}
 @media (min-width:641px){#beat h2{margin-left:0;max-width:600px;font-size:clamp(32px,3.7vw,60px)}#beat .inner{padding-top:96px}#beat .shade{background:linear-gradient(180deg,rgba(5,5,7,.5),rgba(5,5,7,0) 45%)}}
-@media (max-width:640px){#sun{left:34%;width:78vw;opacity:.6}}</style>
+@media (max-width:640px){#sun{left:34%;width:78vw;opacity:.6}}@media (max-width:640px){#hero .bg{overflow:hidden}}
+</style>
 </head>
 <body>
 <div id="sky"><div id="sun"></div><div id="sea"></div></div>
@@ -238,7 +239,7 @@ $$('.split').forEach(el=>el.innerHTML=el.textContent.split(' ').map(w=>'<span cl
 if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
  gsap.fromTo('#hero .wx',{y:60,opacity:0},{y:0,opacity:1,stagger:.14,duration:1.1,ease:'power3.out',delay:.1});
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
-  .to('#hero .bg img',{scale:1.28,transformOrigin:'72% 60%',ease:'none'},0)
+  .to('#hero .bg img',{scale:1.14,transformOrigin:innerWidth<=640?'50% 100%':'66% 70%',ease:'none'},0)
   .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
   .to('#hero .who,#hero .scrollcue',{opacity:0,duration:.2},0);
  gsap.fromTo('#hook .frame',{clipPath:'circle(12% at 50% 45%)'},{clipPath:'circle(120% at 50% 45%)',ease:'power1.inOut',scrollTrigger:{trigger:'#hook',start:'top 90%',end:'top 5%',scrub:1}});
