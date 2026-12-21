@@ -159,16 +159,17 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #lead,#gets,#time,#invest{--mute:rgba(255,255,255,.8)}.card{background:rgba(14,7,10,.86)}.track:before{background:rgba(255,255,255,.35)}
 @media (min-width:641px){#beat h2{margin-left:0;max-width:600px;font-size:clamp(32px,3.7vw,60px)}#beat .inner{padding-top:96px}#beat .shade{background:linear-gradient(180deg,rgba(5,5,7,.5),rgba(5,5,7,0) 45%)}}
 @media (max-width:640px){#sun{left:34%;width:78vw;opacity:.6}}@media (max-width:640px){#hero .bg{overflow:hidden}}
+.lock{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}.bar.past .lock{opacity:1}.bar .lock .av{width:26px;height:26px;border-radius:50%;object-fit:cover}.lock b{font-weight:400;font-size:14px}.lock i{font-style:normal;opacity:.8}.duet{display:flex;align-items:center;gap:24px;margin-bottom:34px}.person{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}.ring img{width:100%;height:100%;border-radius:50%;border:3px solid #14101a;object-fit:cover}.nm b{display:block;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}.nm em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:16px;color:rgba(255,255,255,.88);margin-top:4px}.ig{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9}.ig .dot{fill:#fff;stroke:none}.duet .x{font-size:34px;font-weight:200}.duet .vv{height:clamp(24px,2.5vw,36px);width:auto}@media (max-width:640px){.duet{gap:13px;margin-bottom:16px}.person{gap:11px}.ring{width:60px;height:60px;padding:2px}.ring img{border-width:2px}.nm b{font-size:19px}.nm em{font-size:14px;margin-top:1px}.ig{width:16px;height:16px}.duet .x{font-size:24px}.duet .vv{height:21px}}
 </style>
 </head>
 <body>
 <div id="sky"><div id="sun"></div><div id="sea"></div></div>
 <div class="progress" id="progress"></div>
-<div class="bar" id="bar"><img src="assets/vavada.svg" alt="Vavada"><span>Guests of Honor</span></div>
+<div class="bar" id="bar"><div class="lock"><img class="av" src="assets/lead-ig.jpg" alt=""><b>Cora Schwan</b><i>×</i><img src="assets/vavada.svg" alt="Vavada"></div><span>Guests of Honor</span></div>
 
 <section class="slide" id="hero">
   <div class="frame"><div class="bg"><picture><source media="(max-width:640px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Concept render: a Vavada DJ set by the ocean in Baja at golden hour, with a helicopter and skydivers above"></picture></div><div class="shade"></div></div>
-  <div class="inner"><h1><span class="split">Guests of</span><br><span class="split">Honor.</span></h1><p class="who">Cora Schwan × Vavada</p></div>
+  <div class="inner"><div class="duet"><a class="person" href="https://www.instagram.com/cora_schwan/" target="_blank" rel="noopener" aria-label="Cora Schwan on Instagram"><span class="ring"><img src="assets/lead-ig.jpg" alt="Cora Schwan"></span><span class="nm"><b>Cora Schwan</b><em><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.2" class="dot"/></svg>@cora_schwan</em></span></a><span class="x">×</span><img class="vv" src="assets/vavada.svg" alt="Vavada"></div><h1><span class="split">Guests of</span><br><span class="split">Honor.</span></h1></div>
   <div class="scrollcue">Scroll</div>
 </section>
 
@@ -253,5 +254,6 @@ addEventListener('scroll',base,{passive:true});base();
 const sun=$('#sun'),sky=$('#sky');function set(){const vh=innerHeight,a=$('#lead').offsetTop-vh*.5,b=$('#close').offsetTop-vh*.9,p=Math.max(0,Math.min(1,(scrollY-a)/(b-a)));sky.style.setProperty('--p',p);sun.style.transform='translateY('+(vh*(.1+p*.62))+'px)'}
 addEventListener('scroll',set,{passive:true});addEventListener('resize',set);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();set()});set();
 </script>
+<script>addEventListener('scroll',()=>{const y=scrollY,v=innerHeight;document.getElementById('bar').classList.toggle('past',y>v*.6);const d=document.querySelector('#hero .duet');if(d)d.style.opacity=Math.max(0,1-y/(v*.2))},{passive:true})</script>
 </body>
 </html>
