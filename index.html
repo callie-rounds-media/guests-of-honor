@@ -21,6 +21,8 @@ body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;o
 .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);font-size:13px;letter-spacing:.02em;transition:background .4s}
 .bar.solid{background:linear-gradient(180deg,rgba(5,5,7,.8),rgba(5,5,7,0))}
 .bar img{height:15px;width:auto}
+.lock{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}.bar.past .lock{opacity:1}
+.bar .lock .av{width:26px;height:26px;border-radius:50%;object-fit:cover}.lock b{font-weight:400;font-size:14px}.lock i{font-style:normal;opacity:.8}
 .bar span{text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .progress{position:fixed;left:0;top:0;height:2px;background:var(--red);z-index:41;width:0;box-shadow:0 0 12px var(--red)}
 .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px var(--pad)}
@@ -39,16 +41,24 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 #hero{padding:0;perspective:1200px}
 #hero .frame{position:absolute;inset:0;overflow:hidden}
-#hero .shade{background:linear-gradient(90deg,rgba(5,5,7,.62) 0%,rgba(5,5,7,.22) 42%,rgba(5,5,7,0) 62%),linear-gradient(0deg,rgba(5,5,7,.6),rgba(5,5,7,0) 35%)}
+#hero .shade{background:linear-gradient(90deg,rgba(30,14,24,.5) 0%,rgba(30,14,24,.18) 42%,rgba(30,14,24,0) 62%),linear-gradient(0deg,rgba(24,12,18,.5),rgba(24,12,18,0) 30%)}
 #hero .bg img{object-position:100% 50%;will-change:transform}
 #hero .inner{padding:0 var(--pad);transform-style:preserve-3d}
-#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
+.duet{display:flex;align-items:center;gap:24px;margin-bottom:34px}
+.person{display:flex;align-items:center;gap:16px;text-decoration:none}
+.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}
+.ring img{width:100%;height:100%;border-radius:50%;border:3px solid #14101a;object-fit:cover}
+.nm b{display:block;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}
+.nm em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:16px;color:rgba(255,255,255,.88);margin-top:4px}
+.ig{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9}.ig .dot{fill:#fff;stroke:none}
+.duet .x{font-size:34px;font-weight:200}
+.duet .vv{height:clamp(24px,2.5vw,36px);width:auto}
 .wx{display:inline-block;white-space:nowrap}.ch{display:inline-block;will-change:transform,opacity}
-.scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:6;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.scrollcue{position:absolute;bottom:28px;right:var(--pad);z-index:6;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 
 #hook{padding:0}
 #hook .frame{position:absolute;inset:0;overflow:hidden}
-#hook .shade{background:linear-gradient(90deg,rgba(5,5,7,.8) 0%,rgba(5,5,7,.45) 26%,rgba(5,5,7,0) 40%,rgba(5,5,7,0) 60%,rgba(5,5,7,.45) 74%,rgba(5,5,7,.8) 100%)}
+#hook .shade{background:linear-gradient(90deg,rgba(30,14,24,.72) 0%,rgba(30,14,24,.4) 26%,rgba(30,14,24,0) 42%,rgba(30,14,24,0) 60%,rgba(30,14,24,.4) 74%,rgba(30,14,24,.7) 100%)}
 #hook .inner{max-width:1600px;padding:0 var(--pad);display:grid;grid-template-columns:30% 25%;justify-content:space-between;align-items:center}
 #hook h2{font-size:clamp(38px,4.6vw,78px)}
 #hook .lead{margin:0}
@@ -70,10 +80,16 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #concept .inner{padding:55vh var(--pad) 44px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
 #concept .lead{margin:0;max-width:600px}
 #beat{padding:0;align-items:flex-start}
-#beat .shade{background:linear-gradient(90deg,rgba(5,5,7,0) 45%,rgba(5,5,7,.5) 100%)}
+#beat .shade{background:linear-gradient(90deg,rgba(5,5,7,.1) 35%,rgba(5,5,7,.72) 100%)}
 #beat .bg img{object-position:50% 50%}
-#beat h2{margin-left:61%;font-size:clamp(34px,4.1vw,68px)}
-#beat .inner{padding:130px var(--pad) 0}
+#beat h2{margin-left:66%;font-size:clamp(32px,3.6vw,60px)}
+#beat .inner{padding:92px var(--pad) 0}
+#hook .bg img{object-position:50% 100%}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:relative}
+.duo div{overflow:hidden;height:min(86vh,820px)}
+.duo img{width:100%;height:100%;object-fit:cover}
+.duo div:first-child img{object-position:62% 30%}.duo div:last-child img{object-position:78% 40%}
 
 #gets{background:radial-gradient(60% 60% at 90% 10%,rgba(255,42,75,.24),transparent 70%),var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px}
@@ -101,7 +117,8 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 .pay b{display:block;font-weight:200;font-size:32px;letter-spacing:-.04em;line-height:1.1}
 .pay span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
 
-#close .shade{background:linear-gradient(90deg,rgba(5,5,7,.88) 0%,rgba(5,5,7,.5) 48%,rgba(5,5,7,0) 75%)}
+#close .bg{left:26%}
+#close .shade{background:linear-gradient(90deg,#050507 26%,rgba(5,5,7,.72) 42%,rgba(5,5,7,0) 66%)}
 #close .bg img{object-position:70% 50%}
 #close .mail{display:inline-block;margin-top:34px;font-size:clamp(19px,2vw,26px);color:#fff;text-decoration:none;background:var(--red);border-radius:999px;padding:14px 26px;font-weight:400}
 
@@ -117,14 +134,16 @@ h2{font-size:clamp(42px,6.4vw,100px)}
  h1{font-size:19vw}h2{font-size:11.2vw}
  .eyebrow{margin-bottom:16px;font-size:11px}
  .lead{font-size:16px;margin-top:20px}
- #hero .inner{align-self:flex-end;padding-bottom:84px}
- #hero .bg{bottom:auto;height:76%}#hero .bg img{object-position:50% 50%}
- .half .bg{bottom:auto;height:60%}
+ #hero .inner{align-self:flex-end;padding-bottom:56px}
+ .duet{gap:13px;margin-bottom:16px}.person{gap:11px}.ring{width:60px;height:60px;padding:2px}.ring img{border-width:2px}.nm b{font-size:19px}.nm em{font-size:14px;margin-top:1px}.ig{width:16px;height:16px}.duet .x{font-size:24px}.duet .vv{height:21px}
+ #hero .bg{bottom:auto;height:auto}#hero .bg img{width:100%;height:auto}.scrollcue{bottom:20px}
+ .half .bg{bottom:auto;height:60%}#close .bg{left:0}
+ .duo{grid-template-columns:1fr}.duo div{height:auto;aspect-ratio:5/4}
  #hook.half .shade,#concept.half .shade,#beat.half .shade,#close.half .shade{background:linear-gradient(0deg,#050507 40%,rgba(5,5,7,.75) 47%,rgba(5,5,7,0) 62%)}
  #hook.half .frame{clip-path:none!important}
- #concept .bg img{object-position:62% 50%}#beat .bg img{object-position:72% 50%}#close .bg img{object-position:100% 50%}
+ #concept .bg img{object-position:62% 50%}#beat .bg img{object-position:50% 70%}#hook .bg img{object-position:56% 50%}#close .bg img{object-position:76% 50%}
  #beat{align-items:flex-end}#beat h2{margin:0;font-size:11.2vw}
- #hero .shade{background:linear-gradient(0deg,#050507 25%,rgba(5,5,7,.6) 33%,rgba(5,5,7,0) 42%)}
+ #hero .shade{background:linear-gradient(0deg,#050507 0%,rgba(5,5,7,.8) 9%,rgba(5,5,7,0) 30%);bottom:auto;aspect-ratio:2/3.004}
  #hook .inner,#concept .inner{padding-bottom:56px}
  .stats{gap:26px;margin-top:30px;flex-wrap:nowrap}.stats div>span{font-size:13px}.links{margin-top:26px}
  #beat .inner{padding:0 var(--pad) 90px}
@@ -138,6 +157,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
  #close{align-items:flex-end}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}}
+@media (max-width:640px){#hero .bg{overflow:hidden}}
 
 #hook .inner{display:block}#hook .inner>*{max-width:430px}#hook .lead{margin-top:28px}
 #hook .shade{background:linear-gradient(90deg,rgba(5,5,7,.9) 0%,rgba(5,5,7,.74) 28%,rgba(5,5,7,0) 56%)}
@@ -155,11 +175,15 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 #sun{position:absolute;left:68%;top:0;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#ffd9a0 0%,#ff8a4c 45%,#ff2a4b 100%);opacity:.9;box-shadow:0 0 140px 30px rgba(255,90,60,.4);will-change:transform}
 #sea{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#2a0d14,#0a0507);border-top:1px solid rgba(255,170,120,.4)}
 #sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,4,8,.74) 30%,rgba(10,4,8,.12))}
-#hero,#hook,#concept,#beat,#close{background:var(--ink)}#lead,#gets,#time,#invest{background:none!important;z-index:1}.slide{z-index:1}
+#arrive{padding:0;align-items:flex-start}#arrive h2{font-size:clamp(32px,3.7vw,60px);max-width:560px}#arrive .inner{padding:96px var(--pad) 0}#arrive .shade{background:linear-gradient(120deg,rgba(5,5,7,.72),rgba(5,5,7,0) 48%)}
+@media (max-width:640px){#arrive{align-items:flex-end}#arrive h2{font-size:11.2vw}#arrive .inner{padding:0 var(--pad) 90px}#arrive.half .shade{background:linear-gradient(0deg,#050507 40%,rgba(5,5,7,.75) 47%,rgba(5,5,7,0) 62%)}#arrive .bg img{object-position:72% 50%}}
+#hero,#hook,#concept,#arrive,#beat,#close{background:var(--ink)}#lead,#gets,#time,#invest{background:none!important;z-index:1}.slide{z-index:1}
 #lead,#gets,#time,#invest{--mute:rgba(255,255,255,.8)}.card{background:rgba(14,7,10,.86)}.track:before{background:rgba(255,255,255,.35)}
 @media (min-width:641px){#beat h2{margin-left:0;max-width:600px;font-size:clamp(32px,3.7vw,60px)}#beat .inner{padding-top:96px}#beat .shade{background:linear-gradient(180deg,rgba(5,5,7,.5),rgba(5,5,7,0) 45%)}}
-@media (max-width:640px){#sun{left:34%;width:78vw;opacity:.6}}@media (max-width:640px){#hero .bg{overflow:hidden}}
+@media (max-width:640px){#sun{left:34%;width:78vw;opacity:.6}}
+@media (min-width:641px){#hero{align-items:flex-end}#hero .inner{padding-bottom:34px}#hero h1{font-size:clamp(40px,4.2vw,64px)}#hero .shade{background:linear-gradient(20deg,rgba(5,5,7,.75) 0%,rgba(5,5,7,.3) 32%,rgba(5,5,7,0) 52%)}}#hero .who{font-size:clamp(20px,2.2vw,32px);font-weight:300;letter-spacing:-.01em;margin-top:26px}
 .lock{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .4s}.bar.past .lock{opacity:1}.bar .lock .av{width:26px;height:26px;border-radius:50%;object-fit:cover}.lock b{font-weight:400;font-size:14px}.lock i{font-style:normal;opacity:.8}.duet{display:flex;align-items:center;gap:24px;margin-bottom:34px}.person{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff}.ring{width:92px;height:92px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:none}.ring img{width:100%;height:100%;border-radius:50%;border:3px solid #14101a;object-fit:cover}.nm b{display:block;font-weight:400;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.02em;line-height:1.15}.nm em{display:flex;align-items:center;gap:7px;font-style:normal;font-size:16px;color:rgba(255,255,255,.88);margin-top:4px}.ig{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.9}.ig .dot{fill:#fff;stroke:none}.duet .x{font-size:34px;font-weight:200}.duet .vv{height:clamp(24px,2.5vw,36px);width:auto}@media (max-width:640px){.duet{gap:13px;margin-bottom:16px}.person{gap:11px}.ring{width:60px;height:60px;padding:2px}.ring img{border-width:2px}.nm b{font-size:19px}.nm em{font-size:14px;margin-top:1px}.ig{width:16px;height:16px}.duet .x{font-size:24px}.duet .vv{height:21px}}
+@media (max-width:640px){#hero .bg{overflow:hidden;aspect-ratio:2/3.004}}
 </style>
 </head>
 <body>
@@ -168,14 +192,14 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 <div class="bar" id="bar"><div class="lock"><img class="av" src="assets/lead-ig.jpg" alt=""><b>Cora Schwan</b><i>×</i><img src="assets/vavada.svg" alt="Vavada"></div><span>Guests of Honor</span></div>
 
 <section class="slide" id="hero">
-  <div class="frame"><div class="bg"><picture><source media="(max-width:640px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Concept render: a Vavada DJ set by the ocean in Baja at golden hour, with a helicopter and skydivers above"></picture></div><div class="shade"></div></div>
+  <div class="frame"><div class="bg"><picture><source media="(max-width:640px)" srcset="assets/hero-m.jpg"><img src="assets/hero.jpg" alt="Concept render: a skydiver landing in a cenote in front of a packed Vavada DJ set at sunset"></picture></div><div class="shade"></div></div>
   <div class="inner"><div class="duet"><a class="person" href="https://www.instagram.com/cora_schwan/" target="_blank" rel="noopener" aria-label="Cora Schwan on Instagram"><span class="ring"><img src="assets/lead-ig.jpg" alt="Cora Schwan"></span><span class="nm"><b>Cora Schwan</b><em><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.2" class="dot"/></svg>@cora_schwan</em></span></a><span class="x">×</span><img class="vv" src="assets/vavada.svg" alt="Vavada"></div><h1><span class="split">Guests of</span><br><span class="split">Honor.</span></h1></div>
   <div class="scrollcue">Scroll</div>
 </section>
 
 <section class="slide half" id="hook">
-  <div class="frame"><div class="bg zoom"><img src="assets/hook.jpg" alt="Concept render: skydivers in party clothes leaving a helicopter above the coast at golden hour"></div><div class="shade"></div></div>
-  <div class="inner"><h2 class="r">The guests of honor <span class="grad">arrive from 13,000 feet.</span></h2><p class="lead r d2">The party starts at sunset in one of the most iconic locations on Earth, and everyone is already there when the crew jumps in by helicopter.</p></div>
+  <div class="frame"><div class="bg zoom"><img src="assets/hook.jpg" alt="Concept render: skydivers in party clothes leaving a helicopter above the jungle and a cenote"></div><div class="shade"></div></div>
+  <div class="inner"><h2 class="r">The guests of honor <span class="grad">arrive from 13,000 feet.</span></h2><p class="lead r d2">The party is already going at sunset on a cenote in Mexico when the crew jumps out of a helicopter above it.</p></div>
 </section>
 
 <section class="slide" id="lead"><div class="inner">
@@ -187,14 +211,16 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 </div></section>
 
 <section class="slide half" id="concept">
-  <div class="bg zoom"><img src="assets/canopies.jpg" alt="Concept render: the crowd at a Vavada DJ set watching parachutes come in over the sea"></div><div class="shade"></div>
-  <div class="inner"><div><div class="eyebrow r">The concept</div><h2 class="r d1">One set, <span class="grad">at sunset.</span></h2></div>
-  <div class="r d2"><p class="lead">One DJ plays to an invite-only crowd at Crania in Baja California Sur, with the ocean behind them. As the sun drops, Cora and the crew jump from a helicopter above and fly down to the party.</p><p class="ref">Crania hosted the Cercle Festival in November 2026. <a href="https://www.cercle.io" target="_blank" rel="noopener">See Cercle</a></p></div></div>
+  <div class="bg zoom"><img src="assets/canopies.jpg" alt="Concept render: a skydiver splashing down in a cenote in front of a packed party"></div><div class="shade"></div>
+  <div class="inner"><div><div class="eyebrow r">The concept</div><h2 class="r d1">They crash-land into a cenote, <span class="grad">on purpose.</span></h2></div>
+  <div class="r d2"><p class="lead">One DJ plays on a wooden platform over the water, packed with as many people as it can hold. As the sun drops, Cora and the crew fly in over the jungle and splash down right in front of them.</p></div></div>
 </section>
 
+<section class="slide half" id="arrive"><div class="bg zoom"><img src="assets/jeeps.jpg" alt="Concept render: black jeeps driving through the jungle to the cenote"></div><div class="shade"></div><div class="inner"><h2 class="r">Everyone arrives <span class="grad">in black jeeps.</span></h2></div></section>
+
 <section class="slide half" id="beat">
-  <div class="bg zoom"><img src="assets/beat.jpg" alt="Concept render: skydivers walking into the party still wearing their parachutes"></div><div class="shade"></div>
-  <div class="inner"><h2 class="r">They land and walk straight in, <span class="grad">still in their rigs.</span></h2></div>
+  <div class="bg zoom"><img src="assets/beat.jpg" alt="Concept render: the crowd pulling a soaking wet skydiver out of the water and into the party"></div><div class="shade"></div>
+  <div class="inner"><h2 class="r">Then they climb out <span class="grad">and join the party.</span></h2></div>
 </section>
 
 
@@ -211,7 +237,7 @@ h2{font-size:clamp(42px,6.4vw,100px)}
 
 <section class="slide" id="time"><div class="inner">
   <div class="eyebrow r">Timeline</div><h2 class="r d1">From green light <span class="grad">to takeoff.</span></h2>
-  <div class="track r d2"><div class="fill"></div><div class="stop"><i></i><em>To be confirmed</em><b>Green light</b><span>Approval locks the venue, the DJ and the helicopter.</span></div><div class="stop"><i></i><em>To be confirmed</em><b>Takeoff</b><span>At sunset in San José del Cabo, Baja California Sur, Mexico.</span></div></div>
+  <div class="track r d2"><div class="fill"></div><div class="stop"><i></i><em>To be confirmed</em><b>Green light</b><span>Approval locks the cenote, the DJ and the helicopter.</span></div><div class="stop"><i></i><em>To be confirmed</em><b>Takeoff</b><span>At sunset in Mexico.</span></div></div>
 </div></section>
 
 <section class="slide" id="invest"><div class="inner">
@@ -219,8 +245,10 @@ h2{font-size:clamp(42px,6.4vw,100px)}
   <p class="lead r d2">The full project, from the set to the final film.</p>
 </div></section>
 
+
+
 <section class="slide half" id="close">
-  <div class="bg zoom"><img src="assets/close.jpg" alt="Concept render: the party at golden hour"></div><div class="shade"></div>
+  <div class="bg zoom"><img src="assets/close.jpg" alt="Concept render: the party on the platform after sunset"></div><div class="shade"></div>
   <div class="inner"><div class="eyebrow r">Contact</div><h2 class="r d1">Produced by<br><span class="grad">Callie Rounds.</span></h2>
   <p class="lead r d2">Project Manager</p><a class="mail r d3" href="mailto:callierounds@gmail.com">callierounds@gmail.com</a></div>
 </section>
@@ -242,7 +270,8 @@ if(window.gsap&&!reduced){gsap.registerPlugin(ScrollTrigger);
  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=90%',scrub:1,pin:true,anticipatePin:1}})
   .to('#hero .bg img',{scale:1.14,transformOrigin:innerWidth<=640?'50% 100%':'66% 70%',ease:'none'},0)
   .fromTo('#hero .ch',{y:0,rotate:0,opacity:1},{immediateRender:false,y:()=>innerHeight*.9,rotate:()=>gsap.utils.random(-70,70),opacity:0,stagger:{each:.02,from:'start'},ease:'power2.in'},.05)
-  .to('#hero .who,#hero .scrollcue',{opacity:0,duration:.2},0);
+  .to('#hero .duet,#hero .scrollcue',{opacity:0,duration:.2},0);
+ $$('.duo img').forEach(i=>gsap.fromTo(i,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:1}}));
  gsap.fromTo('#hook .frame',{clipPath:'circle(12% at 50% 45%)'},{clipPath:'circle(120% at 50% 45%)',ease:'power1.inOut',scrollTrigger:{trigger:'#hook',start:'top 90%',end:'top 5%',scrub:1}});
 }
 gsapZoom();function gsapZoom(){if(!window.gsap||reduced)return;$$('.zoom img').forEach(i=>gsap.fromTo(i,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:i.closest('.slide'),start:'top bottom',end:'bottom top',scrub:1}}))}
@@ -254,6 +283,6 @@ addEventListener('scroll',base,{passive:true});base();
 const sun=$('#sun'),sky=$('#sky');function set(){const vh=innerHeight,a=$('#lead').offsetTop-vh*.5,b=$('#close').offsetTop-vh*.9,p=Math.max(0,Math.min(1,(scrollY-a)/(b-a)));sky.style.setProperty('--p',p);sun.style.transform='translateY('+(vh*(.1+p*.62))+'px)'}
 addEventListener('scroll',set,{passive:true});addEventListener('resize',set);addEventListener('load',()=>{window.ScrollTrigger&&ScrollTrigger.refresh();set()});set();
 </script>
-<script>addEventListener('scroll',()=>{const y=scrollY,v=innerHeight;document.getElementById('bar').classList.toggle('past',y>v*.6);const d=document.querySelector('#hero .duet');if(d)d.style.opacity=Math.max(0,1-y/(v*.2))},{passive:true})</script>
+<script>addEventListener('scroll',()=>{const y=scrollY,v=innerHeight;document.getElementById('bar').classList.toggle('past',y>v*.6)},{passive:true})</script>
 </body>
 </html>
